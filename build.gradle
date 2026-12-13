@@ -7,7 +7,7 @@ plugins {
     id 'java'
     id 'maven-publish'
     id 'net.minecraftforge.gradle' version '[7.0,8)'
-    id 'net.minecraftforge.renamer' version '1.1.8+' // Required on all versions which use SRG maps at runtime.
+    id 'net.minecraftforge.r' version '1.1.8+' // Required on all versions which use SRG maps at runtime.
 }
 
 version = '1.0'
@@ -123,7 +123,12 @@ tasks.named('jar', Jar) {
 renamer.mappings.from minecraft.dependency.toSrgFile
 
 // If you are choosing to use mixins, you must give Renamer the additional information for it to handle the refmaps.
-renamer.enableMixinRefmaps("staticbees.mixins.json", "staticbees.refmap.json")
+renamer.enableMixinRefmaps {
+    config = 'staticbees.mixins.json'
+    refMap = 'staticbees.refmap.json'
+}
+
+
 
 
 // Creates a task named 'renameJar'
